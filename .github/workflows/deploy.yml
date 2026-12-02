@@ -3,7 +3,7 @@ name: Build y push a Docker Hub
 on:
   push:
     branches:
-      - release
+      - release-v3
     tags:
       - "v*" # ej: v1.0.0 -> publica la imagen como ms-chat:1.0.0
 
@@ -38,7 +38,7 @@ jobs:
         with:
           images: ${{ secrets.DOCKERHUB_USERNAME }}/ms-chat
           tags: |
-            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/release' }}
+            type=raw,value=v3,enable=${{ github.ref == 'refs/heads/release-v3' }}
             type=sha,prefix=,format=long
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
